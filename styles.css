@@ -94,22 +94,12 @@ body.cinematic-open {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.045);
+  object-position: center;
 }
 
 .cinematic-entry-shade {
   z-index: -2;
-  background:
-    radial-gradient(circle at 50% 42%, rgba(34, 184, 255, 0.12), transparent 31%),
-    radial-gradient(circle at 48% 55%, rgba(246, 200, 90, 0.12), transparent 43%),
-    linear-gradient(180deg, rgba(2, 3, 2, 0.36), rgba(2, 3, 2, 0.86));
-}
-
-.cinematic-entry-shade::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(2, 3, 2, 0.72), transparent 35%, transparent 65%, rgba(2, 3, 2, 0.72));
+  background: linear-gradient(to bottom, #02030314 0%, transparent 48%, #030404a6 73%, #030403ee);
 }
 
 .cinematic-entry-rail {
@@ -132,11 +122,7 @@ body.cinematic-open {
   transform-origin: left center;
 }
 
-.cinematic-entry.is-playing .cinematic-entry-rail span {
-  animation: cinematic-rail 17.1s linear 0.3s forwards;
-}
-
-.cinematic-skip {
+:is(.cinematic-skip, .cinematic-play) {
   position: absolute;
   top: 24px;
   right: 26px;
@@ -155,7 +141,7 @@ body.cinematic-open {
   transition: transform 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
-.cinematic-skip:hover {
+:is(.cinematic-skip, .cinematic-play):hover {
   border-color: rgba(246, 200, 90, 0.7);
   color: var(--ink);
   transform: translateY(-1px);
@@ -177,12 +163,8 @@ body.cinematic-open {
   width: min(980px, calc(100vw - 48px));
   text-align: center;
   opacity: 0;
-  transform: translateY(12px) scale(0.82);
+  transition: opacity 230ms ease;
   will-change: transform, opacity;
-}
-
-.cinematic-entry.is-playing .cinematic-chapter {
-  animation: cinematic-heartbeat 3.15s cubic-bezier(0.34, 1.56, 0.64, 1) var(--entry-delay) both;
 }
 
 .cinematic-chapter span {
@@ -206,11 +188,8 @@ body.cinematic-open {
   justify-items: center;
   text-align: center;
   opacity: 0;
-  transform: translateY(24px) scale(0.98);
-}
-
-.cinematic-entry.is-playing .cinematic-final {
-  animation: cinematic-final 1.4s cubic-bezier(0.34, 1.56, 0.64, 1) 12.8s forwards;
+  visibility: hidden;
+  transition: opacity 480ms ease;
 }
 
 .cinematic-final h2 {
@@ -242,52 +221,6 @@ body.cinematic-open {
 .hero .btn[type="button"] {
   font-family: inherit;
   cursor: pointer;
-}
-
-.cinematic-entry.reduced-motion .cinematic-entry-media video,
-.cinematic-entry.reduced-motion .cinematic-chapters,
-.cinematic-entry.reduced-motion .cinematic-entry-rail {
-  display: none;
-}
-
-.cinematic-entry.reduced-motion .cinematic-final {
-  opacity: 1;
-  transform: none;
-  animation: none;
-}
-
-@keyframes cinematic-heartbeat {
-  0%,
-  8% {
-    opacity: 0;
-    transform: translateY(12px) scale(0.82);
-  }
-  22% {
-    opacity: 1;
-    transform: translateY(0) scale(1.08);
-  }
-  34%,
-  78% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.985);
-  }
-}
-
-@keyframes cinematic-final {
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes cinematic-rail {
-  to {
-    transform: scaleX(1);
-  }
 }
 
 main,
@@ -2979,7 +2912,7 @@ h3 {
     gap: 7px;
   }
 
-  .cinematic-skip {
+  :is(.cinematic-skip, .cinematic-play) {
     top: 16px;
     right: 16px;
   }
@@ -3271,3 +3204,56 @@ h3 {
     }
   }
 }
+
+/* The Council spans the whole film. Keep both outer fires visible on phones. */
+.cinematic-entry .cinematic-chapter.on { opacity: 1; }
+.cinematic-entry.inviting .cinematic-final { opacity: 1; visibility: visible; }
+.cinematic-entry :is(.cinematic-skip, .cinematic-play) { top: max(16px, env(safe-area-inset-top)); }
+.cinematic-play { right: auto; left: max(16px, env(safe-area-inset-left)); }
+.cinematic-play[hidden] { display: none; }
+.cinematic-entry.waiting .cinematic-play {
+  top: 40%; left: 50%; transform: translate(-50%, -50%);
+  color: #1b1107; background: #ffda87; padding: 13px 23px;
+}
+.cinematic-entry .cinematic-entry-media { display: grid; place-items: center; }
+.cinematic-entry-media video {
+  position: absolute;
+  width: 100%; height: 100%; max-height: 67vw;
+  object-fit: cover; object-position: center 52%;
+  mask-image: linear-gradient(transparent, black 11%, black 80%, transparent);
+}
+.cinematic-chapters { top: 56%; bottom: 6%; }
+.cinematic-entry .cinematic-final { top: 45%; bottom: 5%; gap: 0; }
+.cinematic-final h2 { font-size: clamp(44px, min(7.6vw,10.5vh), 110px); }
+.cinematic-entry .cinematic-final p { margin: 0; }
+.cinematic-entry.inviting .cinematic-entry-shade { background: linear-gradient(transparent 26%, #0204049c 53%, #020404ee 86%); }
+@media (max-aspect-ratio: 6/5) {
+  .cinematic-entry-media video { top: 33%; transform: translateY(-50%); max-height: 59vw; }
+  .cinematic-entry-shade { background: linear-gradient(transparent 39%, #03040399 58%, #030403 80%); }
+  .cinematic-entry .cinematic-chapters { top: 48%; bottom: 12%; }
+  .cinematic-entry .cinematic-chapter { padding: 0; width: calc(100% - 36px); }
+  .cinematic-entry .cinematic-chapter strong { font-size: clamp(29px, 10.5vw, 76px); line-height: 1; }
+  .cinematic-entry .cinematic-final { top: 44%; bottom: 4%; padding: 0 16px; }
+  .cinematic-entry .cinematic-final h2 { font-size: min(12vw, 7.8vh); margin: 12px 0; }
+  .cinematic-entry .cinematic-final p { font-size: clamp(14px, 2vh, 20px); }
+  .cinematic-entry .cinematic-final-actions { margin-top: 16px; }
+  .cinematic-entry .cinematic-entry-rail { bottom: 14px; }
+}
+@media (max-height: 650px) {
+  .cinematic-entry .cinematic-final .eyebrow { display: none; }
+  .cinematic-entry .cinematic-final h2 { margin: 6px 0; }
+  .cinematic-entry .cinematic-final-actions { margin-top: 10px; }
+  .cinematic-entry .cinematic-final .btn { min-height: 44px; padding: 9px 12px; }
+}
+@media (max-height: 490px) {
+  .cinematic-entry .cinematic-chapter strong { font-size: min(8vw, 11vh); }
+  .cinematic-entry .cinematic-final { top: 48%; bottom: 2%; }
+  .cinematic-entry .cinematic-final p, .cinematic-entry .cinematic-entry-rail { display: none; }
+  .cinematic-entry .cinematic-final h2 { font-size: min(8vw, 11vh); }
+  .cinematic-entry .cinematic-final-actions { width: auto; margin-top: 6px; }
+  .cinematic-entry .cinematic-final-actions .btn { width: auto; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-entry .cinematic-entry-rail { display: none; }
+}
+@media print { .cinematic-entry { display: none !important; } }

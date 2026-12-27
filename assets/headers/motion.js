@@ -28,10 +28,9 @@
     label();
   }
   function syncOtherClips() {
-    document.querySelectorAll('video[autoplay]:not([data-motion-background])').forEach(clip => {
-      const isEntry = clip.hasAttribute('data-entry-video');
-      if (document.hidden || motion.matches || (isEntry && entry.hidden)) clip.pause();
-      else if (isEntry || !paused) play(clip);
+    document.querySelectorAll('video[autoplay]:not([data-motion-background]):not([data-entry-video])').forEach(clip => {
+      if (document.hidden || motion.matches || (entry && !entry.hidden)) clip.pause();
+      else if (!paused) play(clip);
       else clip.pause();
     });
   }

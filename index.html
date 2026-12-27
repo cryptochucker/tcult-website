@@ -31,33 +31,34 @@
   <meta name="twitter:image:alt" content="$TCULT Portal with the plush Council, TON signal architecture, games, lore, artifacts, and Telegram-native utilities." data-i18n-attr="content:meta.twitterImageAlt">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/optimized/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/optimized/favicon-256.png">
-  <link rel="stylesheet" href="styles.css?v=20261227-temple">
+  <link rel="stylesheet" href="styles.css?v=20261227-fire">
   <link rel="stylesheet" href="assets/headers/temple.css">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="nav.skipLink">Skip to content</a>
 
-  <div class="cinematic-entry" data-cinematic-entry role="dialog" aria-modal="true" aria-label="$TCULT cinematic entrance" data-i18n-attr="aria-label:cinematic.entryAriaLabel">
+  <div class="cinematic-entry" data-cinematic-entry hidden role="dialog" aria-modal="true" aria-label="$TCULT cinematic entrance" data-i18n-attr="aria-label:cinematic.entryAriaLabel">
     <div class="cinematic-entry-media" aria-hidden="true">
-      <video src="assets/videos/council-reveal-stinger.mp4" autoplay muted loop playsinline preload="auto" poster="assets/posters/public/council-reveal-stinger.png" data-entry-video></video>
+      <video src="assets/headers/portal.mp4" muted playsinline preload="auto" poster="assets/headers/portal.webp" data-entry-video></video>
     </div>
     <div class="cinematic-entry-shade" aria-hidden="true"></div>
     <div class="cinematic-entry-rail" aria-hidden="true"><span></span></div>
+    <button class="cinematic-play" type="button" data-play-entrance hidden>Play entrance</button>
     <button class="cinematic-skip" type="button" data-enter-cinematic data-i18n="cinematic.skipEntrance">Skip entrance</button>
     <div class="cinematic-chapters" aria-hidden="true">
-      <div class="cinematic-chapter" style="--entry-delay: 0.55s" data-i18n="cinematic.chapter1">
+      <div class="cinematic-chapter" data-i18n="cinematic.chapter1">
         <span>Culture</span>
         <strong>is the interface.</strong>
       </div>
-      <div class="cinematic-chapter" style="--entry-delay: 3.55s" data-i18n="cinematic.chapter2">
+      <div class="cinematic-chapter" data-i18n="cinematic.chapter2">
         <span>TON</span>
         <strong>is the rail.</strong>
       </div>
-      <div class="cinematic-chapter" style="--entry-delay: 6.55s" data-i18n="cinematic.chapter3">
+      <div class="cinematic-chapter" data-i18n="cinematic.chapter3">
         <span>Telegram</span>
         <strong>is the engine.</strong>
       </div>
-      <div class="cinematic-chapter" style="--entry-delay: 9.55s" data-i18n="cinematic.chapter4">
+      <div class="cinematic-chapter" data-i18n="cinematic.chapter4">
         <span>$TCULT</span>
         <strong>is the movement.</strong>
       </div>
@@ -1019,89 +1020,7 @@
     </div>
   </footer>
 
-  <script>
-    (function setupCinematicEntrance() {
-      var entry = document.querySelector("[data-cinematic-entry]");
-      var replay = document.querySelector("[data-replay-cinematic]");
-      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-      var closeTimer;
-
-      if (!entry) return;
-
-      function hasSeenEntrance() {
-        try {
-          return window.sessionStorage.getItem("tcult-cinematic-entry-seen-v2") === "true";
-        } catch (error) {
-          return false;
-        }
-      }
-
-      function markEntranceSeen() {
-        try {
-          window.sessionStorage.setItem("tcult-cinematic-entry-seen-v2", "true");
-        } catch (error) {}
-      }
-
-      function closeEntrance() {
-        window.clearTimeout(closeTimer);
-        entry.classList.add("is-closing");
-        markEntranceSeen();
-        window.setTimeout(function() {
-          entry.hidden = true;
-          entry.classList.remove("is-playing", "is-closing", "reduced-motion");
-          entry.setAttribute("aria-hidden", "true");
-          document.body.classList.remove("cinematic-open");
-        }, 920);
-      }
-
-      function openEntrance(forceReplay) {
-        if (!forceReplay && (hasSeenEntrance() || location.hash === "#arcade" || location.hash === "#citadel-relay")) {
-          entry.hidden = true;
-          entry.setAttribute("aria-hidden", "true");
-          return;
-        }
-
-        window.clearTimeout(closeTimer);
-        entry.hidden = false;
-        entry.classList.remove("is-playing", "is-closing", "reduced-motion");
-        void entry.offsetWidth;
-        entry.classList.add("is-playing");
-        entry.setAttribute("aria-hidden", "false");
-        document.body.classList.add("cinematic-open");
-
-        if (reducedMotion.matches) {
-          entry.classList.add("reduced-motion");
-        } else {
-          closeTimer = window.setTimeout(closeEntrance, 17600);
-          var entryVideo = entry.querySelector("[data-entry-video]");
-          if (entryVideo) {
-            entryVideo.muted = true;
-            entryVideo.currentTime = 0;
-            var playRequest = entryVideo.play();
-            if (playRequest && typeof playRequest.catch === "function") {
-              playRequest.catch(function() {});
-            }
-          }
-        }
-      }
-
-      entry.querySelectorAll("[data-enter-cinematic]").forEach(function(control) {
-        control.addEventListener("click", closeEntrance);
-      });
-
-      if (replay) {
-        replay.addEventListener("click", function() {
-          openEntrance(true);
-        });
-      }
-
-      document.addEventListener("keydown", function(event) {
-        if (event.key === "Escape" && !entry.hidden) closeEntrance();
-      });
-
-      openEntrance(new URLSearchParams(window.location.search).get("cinema") === "1");
-    })();
-  </script>
+  <script src="assets/headers/entrance.js"></script>
   <script>
     (function setupTelegramMiniAppLinks() {
       var params = new URLSearchParams(window.location.search);
@@ -1167,7 +1086,7 @@
       });
     })();
   </script>
-  <script src="assets/headers/motion.js"></script>
+  <script src="assets/headers/motion.js?v=20261227-fire"></script>
   <script>
     (function setupLocaleToggle() {
       // Russian ships in the build but stays unlinked until native-speaker sign-off
