@@ -1,0 +1,114 @@
+/* Shared by the Portal, Thesis and White Paper only. */
+[data-video-toggle] {
+  position: absolute;
+  z-index: 4;
+  top: clamp(18px, 3vw, 38px);
+  right: max(18px, (100% - 1360px) / 2);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: #fff2d8;
+  background: rgba(6, 12, 15, .68);
+  backdrop-filter: blur(10px);
+  border: 1px solid #ffdc9959;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 18px #06090955;
+}
+[data-video-toggle][hidden] { display: none; }
+[data-video-toggle]::before {
+  content: "";
+  margin-left: 3px;
+  border: 7px solid transparent;
+  border-left: 11px solid;
+  border-right: none;
+}
+[data-video-toggle][data-playing="true"]::before {
+  width: 5px;
+  height: 14px;
+  margin: 0;
+  border: 0;
+  border-inline: 3px solid;
+}
+[data-video-toggle]:hover { color: #ffd474; border-color: currentColor; }
+[data-video-toggle]:focus-visible { outline: 3px solid #88e5ff; outline-offset: 4px; }
+
+@media screen {
+  :root { --radius: 19px; --night: #080b0d; }
+  .hero { border: none; background: var(--night); }
+  .hero-media { z-index: 0; pointer-events: none; }
+  .hero > .shell { position: relative; z-index: 1; }
+  .hero-media::after, .cover::before {
+    background:
+      linear-gradient(0deg, var(--night) 0%, rgba(5,9,12,.8) 15%, transparent 76%),
+      linear-gradient(90deg, rgba(6,8,9,.86), rgba(7,10,13,.61) 38%, rgba(7,10,13,.1) 73%);
+  }
+  .hero-copy { padding-bottom: clamp(42px,5vw,78px); }
+  .hero-copy h1, .section-head h2, .relay-feature h3 { letter-spacing: -.035em; text-wrap: balance; }
+  .hero-copy .lead, .cover-inner p { text-shadow: 0 2px 8px #030504; }
+  .topbar, .wp-topbar { border: 0; background: #080c0ee8; backdrop-filter: blur(22px); }
+  #arcade .relay-feature { border-radius: clamp(20px,2vw,32px); border-color: #8fd4eb40; }
+  #arcade .relay-feature img { mask-image: linear-gradient(90deg, #000 82%, transparent); }
+  #arcade .game-card { background: linear-gradient(163deg,#20323c66,#101519 69%); }
+  #arcade .expeditions .game-window {
+    border: none;
+    object-position: center;
+    mask-image: linear-gradient(#000 84%, transparent);
+  }
+  #arcade .game-series { color: #ffe1a2; }
+  .footer { border: 0; background: linear-gradient(var(--night), #040608); }
+  .cover { padding-bottom: clamp(110px,10vw,160px); }
+  .cover::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    inset-inline: 0;
+    height: 90px;
+    z-index: 2;
+    background: linear-gradient(transparent, #8e765148 29%, #e3c999b0 65%, var(--paper) 99%);
+    mask-image: linear-gradient(transparent, #000 80%);
+  }
+  .page { padding-top: 16px; }
+  .page .section { border: 0; padding-block: 30px; }
+  .page :is(.card,.toc-row,.callout) { border-radius: 15px; box-shadow: 0 6px 22px #6246180a; }
+}
+@media screen and (max-width: 870px) {
+  .hero .hero-copy { padding-top: clamp(152px,32vh,272px); }
+  .hero-media { bottom: auto; height: min(68vh,125vw); }
+  .hero-media::after {
+    background: linear-gradient(transparent 18%, rgba(7,10,12,.74) 58%, var(--night) 100%);
+  }
+  [data-video-toggle] { top: 14px; right: 14px; }
+  #arcade .relay-feature img { mask-image: linear-gradient(#000 82%, transparent); }
+  .cover { padding-top: 200px; }
+}
+@media print { [data-video-toggle] { display: none; } }
+@media screen {
+  .wp-topbar { position: sticky; top: 0; }
+  .wp-topbar .tcult-locale-toggle-link:not([aria-current="page"]) { color: #eee5d3; }
+  .wp-nav { justify-content: safe end; }
+  .cover { min-height: calc(100svh - 66px); }
+  .cover-inner { min-width: 0; overflow-wrap: anywhere; }
+  .reference-list { overflow-wrap: anywhere; }
+  .page section { scroll-margin-top: 124px; }
+  .page .section:not(:first-child)::before {
+    content: "";
+    display: block;
+    height: 6px;
+    margin-bottom: 22px;
+    background: radial-gradient(ellipse at left, #c8922e69, transparent 65%) left center / 125px 4px no-repeat;
+  }
+}
+@media screen and (max-width: 760px) {
+  .wp-nav { justify-content: flex-start; }
+  .wp-topbar-inner { align-items: center; }
+  .cover-video { height: min(70vh,124vw); }
+  .cover::before { background: linear-gradient(transparent, #060a0bd9 34%, #080b0d 67%); }
+  .cover { background: #080b0d; padding-top: clamp(158px, 45vw, 265px); }
+}
+@media screen and (max-width: 370px) {
+  .wp-brand { font-size: 11px; gap: 6px; }
+  .wp-topbar-inner { width: calc(100% - 22px); }
+  .cover h1 { font-size: 32px; }
+}
