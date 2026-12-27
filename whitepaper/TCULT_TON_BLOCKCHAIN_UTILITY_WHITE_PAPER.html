@@ -114,7 +114,7 @@
       height: 30px;
       border-radius: 50%;
       border: 1px solid rgba(246, 217, 140, 0.62);
-      background: #090b0a url("../assets/optimized/favicon-256.png?v=20260801-1") center / cover no-repeat;
+      background: #090b0a url("/assets/optimized/favicon-256.png?v=20260801-1") center / cover no-repeat;
       box-shadow: 0 0 24px rgba(246, 217, 140, 0.28);
       overflow: hidden;
     }
@@ -176,7 +176,7 @@
       padding: 58px;
       color: #fff7e6;
       overflow: hidden;
-      background: #050605 url("../assets/posters/public/ai-signal-weave.png") center / cover no-repeat;
+      background: #050605 url("/assets/posters/public/ai-signal-weave.png") center / cover no-repeat;
       page-break-after: always;
       padding-top: 100px;
     }
@@ -556,6 +556,7 @@
       .wp-topbar-inner .tcult-locale-toggle { order: 1; margin-left: auto; align-self: center; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/headers/temple.css">
 </head>
 <body>
   <a class="wp-skip" href="#whitepaper" data-i18n="wp.page.a1">Skip to white paper</a>
@@ -581,8 +582,9 @@
   </header>
 
   <section class="cover" id="whitepaper">
-    <video class="cover-video" src="../assets/videos/grand-council-chamber.mp4" muted loop playsinline preload="metadata" poster="../assets/posters/public/grand-council-chamber.png" data-motion-background aria-hidden="true"></video>
-    <div class="cover-inner">
+    <video class="cover-video" src="../assets/headers/ledger.mp4" autoplay muted loop playsinline preload="auto" poster="../assets/headers/ledger.webp" data-motion-background aria-hidden="true"></video>
+    <button type="button" data-video-toggle hidden></button>
+      <div class="cover-inner">
       <span class="kicker" data-i18n="wp.whitepaper.span1">$TCULT White Paper</span>
       <h1 data-i18n="wp.whitepaper.h11">Paste the signal. Read the evidence.</h1>
       <p data-i18n="wp.whitepaper.p1">A public technical record for four live Telegram-native games, $TCULT Handle Desk live on the web, $TCULT Terminal in development, $TCULT Guard in production, current Vercel and Hostinger runtime lanes, read-only evidence, and later user-signed TON actions. $GRAM remains TON's native coin.</p>
@@ -1001,35 +1003,7 @@
       </div>
     </section>
   </main>
-  <script>
-    (function setupMotionBackgrounds() {
-      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-      var motionVideos = Array.prototype.slice.call(document.querySelectorAll("video[autoplay], [data-motion-background]"));
-
-      function syncMotion() {
-        motionVideos.forEach(function(video) {
-          if (reducedMotion.matches || document.hidden) {
-            video.pause();
-            return;
-          }
-
-          video.muted = true;
-          var playRequest = video.play();
-          if (playRequest && typeof playRequest.catch === "function") {
-            playRequest.catch(function() {});
-          }
-        });
-      }
-
-      syncMotion();
-      document.addEventListener("visibilitychange", syncMotion);
-      if (typeof reducedMotion.addEventListener === "function") {
-        reducedMotion.addEventListener("change", syncMotion);
-      } else if (typeof reducedMotion.addListener === "function") {
-        reducedMotion.addListener(syncMotion);
-      }
-    })();
-  </script>
+  <script src="../assets/headers/motion.js"></script>
   <script>
     (function setupLocaleToggle() {
       // Russian ships in the build but stays unlinked until native-speaker sign-off

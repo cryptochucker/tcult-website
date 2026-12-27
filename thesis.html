@@ -30,7 +30,8 @@
   <meta name="twitter:image:alt" content="$TCULT Terminal with Cipher routing a TON signal while Ledger verifies the evidence card." data-i18n-attr="content:thesis.meta.twitterImageAlt">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/optimized/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/optimized/favicon-256.png">
-  <link rel="stylesheet" href="styles.css?v=20260816-1">
+  <link rel="stylesheet" href="styles.css?v=20261227-temple">
+  <link rel="stylesheet" href="assets/headers/temple.css">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="nav.skipLink">Skip to content</a>
@@ -59,8 +60,9 @@
 
   <main id="main">
     <section class="hero compact">
+      <button type="button" data-video-toggle hidden></button>
       <div class="hero-media">
-        <video src="assets/videos/grand-council-chamber.mp4" muted loop playsinline preload="metadata" poster="assets/posters/public/grand-council-chamber.png" data-motion-background aria-hidden="true"></video>
+        <video src="assets/headers/thesis.mp4" autoplay muted loop playsinline preload="auto" poster="assets/headers/thesis.webp" data-motion-background aria-hidden="true"></video>
       </div>
       <div class="shell">
         <div class="hero-copy">
@@ -376,35 +378,7 @@
       </div>
     </div>
   </footer>
-  <script>
-    (function setupMotionBackgrounds() {
-      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-      var motionVideos = Array.prototype.slice.call(document.querySelectorAll("video[autoplay], [data-motion-background]"));
-
-      function syncMotion() {
-        motionVideos.forEach(function(video) {
-          if (reducedMotion.matches || document.hidden) {
-            video.pause();
-            return;
-          }
-
-          video.muted = true;
-          var playRequest = video.play();
-          if (playRequest && typeof playRequest.catch === "function") {
-            playRequest.catch(function() {});
-          }
-        });
-      }
-
-      syncMotion();
-      document.addEventListener("visibilitychange", syncMotion);
-      if (typeof reducedMotion.addEventListener === "function") {
-        reducedMotion.addEventListener("change", syncMotion);
-      } else if (typeof reducedMotion.addListener === "function") {
-        reducedMotion.addListener(syncMotion);
-      }
-    })();
-  </script>
+  <script src="assets/headers/motion.js"></script>
   <script>
     (function setupLocaleToggle() {
       // Russian ships in the build but stays unlinked until native-speaker sign-off

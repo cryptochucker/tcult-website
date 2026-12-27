@@ -31,7 +31,8 @@
   <meta name="twitter:image:alt" content="$TCULT Portal with the plush Council, TON signal architecture, games, lore, artifacts, and Telegram-native utilities." data-i18n-attr="content:meta.twitterImageAlt">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/optimized/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/optimized/favicon-256.png">
-  <link rel="stylesheet" href="styles.css?v=20261227-arcade">
+  <link rel="stylesheet" href="styles.css?v=20261227-temple">
+  <link rel="stylesheet" href="assets/headers/temple.css">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="nav.skipLink">Skip to content</a>
@@ -100,8 +101,9 @@
 
   <main id="main">
     <section class="hero">
+      <button type="button" data-video-toggle hidden></button>
       <div class="hero-media">
-        <video src="assets/videos/council-reveal-stinger.mp4" muted loop playsinline preload="metadata" poster="assets/lineups/mythic-circle-lineup.png" data-motion-background aria-hidden="true"></video>
+        <video src="assets/headers/portal.mp4" autoplay muted loop playsinline preload="auto" poster="assets/headers/portal.webp" data-motion-background aria-hidden="true"></video>
       </div>
       <div class="shell">
         <div class="hero-copy">
@@ -162,7 +164,7 @@
 
         <div class="grid four expeditions">
           <article class="card game-card" aria-labelledby="game-run">
-            <img class="game-window run" src="assets/arcade/stormbell.jpg" width="390" height="844" alt="Spark flies over a rooftop gate on golden wings." data-i18n-attr="alt:arcade.run.alt" loading="lazy" decoding="async">
+            <img class="game-window run" src="assets/arcade/stormbell.webp" width="1100" height="880" alt="Spark races over the rooftops on golden wings to catch a blue gem." data-i18n-attr="alt:arcade.run.alt" loading="lazy" decoding="async">
             <div class="card-body">
               <h3 id="game-run">
                 <span class="game-series" data-i18n="arcade.run.tag">Plush Run</span>
@@ -176,7 +178,7 @@
             </div>
           </article>
           <article class="card game-card" aria-labelledby="game-hop">
-            <img class="game-window hop" src="assets/arcade/skyfall-gardens.jpg" width="390" height="844" alt="Spark aims a jump toward a green cushion above the falls." data-i18n-attr="alt:arcade.hop.alt" loading="lazy" decoding="async">
+            <img class="game-window hop" src="assets/arcade/skyfall-gardens.webp" width="1100" height="880" alt="Spark leaps between velvet pillows above the garden waterfalls." data-i18n-attr="alt:arcade.hop.alt" loading="lazy" decoding="async">
             <div class="card-body">
               <h3 id="game-hop">
                 <span class="game-series" data-i18n="arcade.hop.tag">Plush Hop</span>
@@ -190,7 +192,7 @@
             </div>
           </article>
           <article class="card game-card" aria-labelledby="game-tap">
-            <img class="game-window tap" src="assets/arcade/eclipse.jpg" width="390" height="844" alt="Spark watches a ring of blue jewels above the lake." data-i18n-attr="alt:arcade.tap.alt" loading="lazy" decoding="async">
+            <img class="game-window tap" src="assets/arcade/eclipse.webp" width="1100" height="880" alt="Spark catches a ball of light above the lake during a solar eclipse." data-i18n-attr="alt:arcade.tap.alt" loading="lazy" decoding="async">
             <div class="card-body">
               <h3 id="game-tap">
                 <span class="game-series" data-i18n="arcade.tap.tag">Plush Tap</span>
@@ -204,7 +206,7 @@
             </div>
           </article>
           <article class="card game-card" aria-labelledby="game-stack">
-            <img class="game-window stack" src="assets/arcade/bellspire.jpg" width="390" height="844" alt="Spark stands beside a six-storey tower lit by lanterns." data-i18n-attr="alt:arcade.gramming.alt" loading="lazy" decoding="async">
+            <img class="game-window stack" src="assets/arcade/bellspire.webp" width="1100" height="880" alt="Spark guides a golden floor into place above a moonlit tower." data-i18n-attr="alt:arcade.gramming.alt" loading="lazy" decoding="async">
             <div class="card-body">
               <h3 id="game-stack">
                 <span class="game-series" data-i18n="arcade.gramming.tag">$GRAMMING</span>
@@ -1165,35 +1167,7 @@
       });
     })();
   </script>
-  <script>
-    (function setupMotionBackgrounds() {
-      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-      var motionVideos = Array.prototype.slice.call(document.querySelectorAll("video[autoplay], [data-motion-background]"));
-
-      function syncMotion() {
-        motionVideos.forEach(function(video) {
-          if (reducedMotion.matches || document.hidden) {
-            video.pause();
-            return;
-          }
-
-          video.muted = true;
-          var playRequest = video.play();
-          if (playRequest && typeof playRequest.catch === "function") {
-            playRequest.catch(function() {});
-          }
-        });
-      }
-
-      syncMotion();
-      document.addEventListener("visibilitychange", syncMotion);
-      if (typeof reducedMotion.addEventListener === "function") {
-        reducedMotion.addEventListener("change", syncMotion);
-      } else if (typeof reducedMotion.addListener === "function") {
-        reducedMotion.addListener(syncMotion);
-      }
-    })();
-  </script>
+  <script src="assets/headers/motion.js"></script>
   <script>
     (function setupLocaleToggle() {
       // Russian ships in the build but stays unlinked until native-speaker sign-off
