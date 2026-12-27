@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="meta.title">$TCULT: игры, Handle Desk и утилиты TON</title>
-  <meta name="description" content="$TCULT является плюшевой культурой Telegram на TON. Сыграйте в четыре работающие мини-игры, проверьте точные имена Telegram через $TCULT Handle Desk и изучите текущую линию утилит TON только для чтения. $GRAM является нативной монетой TON." data-i18n-attr="content:meta.description">
+  <meta name="description" content="Откройте аркаду $TCULT на TON. Играйте в Citadel Relay и четыре короткие игры, проверяйте имена Telegram в $TCULT Handle Desk и изучайте данные TON." data-i18n-attr="content:meta.description">
   <meta name="theme-color" content="#070807">
   <link rel="canonical" href="https://www.tcult.site/ru/">
   <link rel="alternate" hreflang="en" href="https://www.tcult.site/">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.tcult.site/ru/">
   <meta property="og:title" content="$TCULT: игры, Handle Desk и утилиты TON" data-i18n-attr="content:meta.ogTitle">
-  <meta property="og:description" content="Четыре игры, нативные для Telegram, уже работают. $TCULT Handle Desk проверяет точные имена Telegram на основе честных доказательств, рядом с текущей линией утилит TON только для чтения." data-i18n-attr="content:meta.ogDescription">
+  <meta property="og:description" content="Сразитесь с Советом в Citadel Relay, отправьтесь со Spark в четыре новые экспедиции и проверьте имена Telegram через $TCULT Handle Desk." data-i18n-attr="content:meta.ogDescription">
   <meta property="og:image" content="https://www.tcult.site/assets/social/tcult-portal-preview-1200x630.png">
   <meta property="og:image:secure_url" content="https://www.tcult.site/assets/social/tcult-portal-preview-1200x630.png">
   <meta property="og:image:type" content="image/png">
@@ -26,12 +26,12 @@
   <meta name="twitter:site" content="@TCULTonTON">
   <meta name="twitter:creator" content="@CryptoChucker">
   <meta name="twitter:title" content="$TCULT: игры, Handle Desk и утилиты TON" data-i18n-attr="content:meta.twitterTitle">
-  <meta name="twitter:description" content="Четыре игры, нативные для Telegram, уже работают. $TCULT Handle Desk проверяет точные имена Telegram на основе честных доказательств, рядом с текущей линией утилит TON только для чтения." data-i18n-attr="content:meta.twitterDescription">
+  <meta name="twitter:description" content="Сразитесь с Советом в Citadel Relay, отправьтесь со Spark в четыре новые экспедиции и проверьте имена Telegram через $TCULT Handle Desk." data-i18n-attr="content:meta.twitterDescription">
   <meta name="twitter:image" content="https://www.tcult.site/assets/social/tcult-portal-preview-1200x630.png">
   <meta name="twitter:image:alt" content="$TCULT Портал с плюшевым Советом, архитектурой сигналов TON, играми, лором, артефактами и утилитами, нативными для Telegram." data-i18n-attr="content:meta.twitterImageAlt">
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/optimized/favicon-64.png">
   <link rel="apple-touch-icon" href="../assets/optimized/favicon-256.png">
-  <link rel="stylesheet" href="../styles.css?v=20260826-1">
+  <link rel="stylesheet" href="../styles.css?v=20261227-arcade">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="nav.skipLink">Перейти к содержимому</a>
@@ -119,67 +119,89 @@
       </div>
     </section>
 
-    <section class="section alt" id="arcade">
+    <section class="section alt" id="arcade" aria-labelledby="arcade-heading">
       <div class="shell">
         <div class="section-head">
           <div>
-            <span class="eyebrow" data-i18n="arcade.eyebrow">Аркада работает</span>
-            <h2 data-i18n="arcade.heading">Четыре игры уже работают. Аркада продолжает расти.</h2>
-            <p class="lead" data-i18n="arcade.lead">Аркада является ежедневным слоем участия. Каждая игра лёгкая, быстрая, нативная для Telegram и создана для того, чтобы плюшевый мир ощущался живым каждый раз, когда сообщество открывает портал.</p>
+            <span class="eyebrow" data-i18n="arcade.eyebrow">Аркада $TCULT</span>
+            <h2 id="arcade-heading" data-i18n="arcade.heading">Врата Храма</h2>
+            <p class="lead" data-i18n="arcade.lead">Бросьте вызов Совету в Citadel Relay или отправьтесь со Spark в четыре новые экспедиции.</p>
           </div>
-          <div class="note" data-i18n="arcade.note">У каждой работающей игры есть и ссылка на мини-приложение Telegram, и прямая веб-ссылка. $GRAMMING присоединяется к аркаде после прохождения проверки target-500 внутри Telegram.</div>
+          <div class="note" data-i18n="arcade.note">Играйте бесплатно и без кошелька. Собранные GRAM действуют только в игре.</div>
         </div>
 
-        <div class="grid four">
-          <article class="card game-card">
-            <div class="game-window tap"><span class="status-pill" data-i18n="arcade.liveMiniAppPill">Мини-приложение работает</span></div>
+        <article class="card relay-feature" id="citadel-relay" aria-labelledby="relay-title">
+          <img src="../assets/citadel-relay.webp" width="1280" height="720" alt="Герой $TCULT прыгает через огненное кольцо на глазах у Совета." data-i18n-attr="alt:arcade.citadel.alt" loading="lazy" decoding="async">
+          <div class="card-body">
+            <span class="tag" data-i18n="arcade.citadel.tag">Новинка</span>
+            <h3 id="relay-title" data-i18n="arcade.citadel.title">Citadel Relay</h3>
+            <ul class="relay-stats">
+              <li data-i18n="arcade.citadel.modes">Соло · 1 на 1 · 2 на 2</li>
+              <li data-i18n="arcade.citadel.runners">5 героев</li>
+              <li data-i18n="arcade.citadel.stages">21 этап</li>
+            </ul>
+            <p data-i18n="arcade.citadel.description">Обходите ловушки и несите GRAM на базу, пока соперники вас не догнали. В зале Совета уклонитесь вовремя, чтобы отразить удар.</p>
+            <div class="actions card-actions">
+              <a class="btn primary" href="https://srv1782095.hstgr.cloud/tcult-arcade/citadel/" target="_blank" rel="noopener" aria-describedby="relay-title" data-i18n="arcade.openWebApp">Играть в браузере</a>
+              <a class="btn" href="https://t.me/TCultPlushBot/citadelrelay" data-tg-app="citadelrelay" target="_blank" rel="noopener" aria-describedby="relay-title" data-i18n="arcade.playInTelegram">Открыть в Telegram</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="grid four expeditions">
+          <article class="card game-card" aria-labelledby="game-run">
+            <img class="game-window run" src="../assets/arcade/stormbell.jpg" width="390" height="844" alt="Spark на золотых крыльях перелетает через ворота на крыше." data-i18n-attr="alt:arcade.run.alt" loading="lazy" decoding="async">
             <div class="card-body">
-              <span class="tag" data-i18n="arcade.liveGameTag">Игра работает</span>
-              <h3 data-i18n="arcade.tap.title">Plush Tap: ежедневный ритуал</h3>
-              <p data-i18n="arcade.tap.description">Тапайте 15 секунд, установите локальный рекорд и откройте ежедневную квитанцию на косметический подарок.</p>
-              <div class="actions">
-                <a class="btn primary" href="https://t.me/TCultPlushBot/plushtap" data-tg-app="plushtap" target="_blank" rel="noopener" data-i18n="arcade.playInTelegram">Играть в Telegram</a>
-                <a class="btn" href="https://client-cryptochucker-tcult-plush-ta.vercel.app/" target="_blank" rel="noopener" data-i18n="arcade.openWebApp">Открыть веб-приложение</a>
+              <h3 id="game-run">
+                <span class="game-series" data-i18n="arcade.run.tag">Plush Run</span>
+                <span data-i18n="arcade.run.title">Stormbell</span>
+              </h3>
+              <p data-i18n="arcade.run.description">Уворачивайтесь от ворот на крышах. Соберите восемь GRAM, чтобы расправить крылья и долететь до колокола.</p>
+              <div class="actions card-actions">
+                <a class="btn primary" href="https://srv1782095.hstgr.cloud/tcult-arcade/run/" target="_blank" rel="noopener" aria-describedby="game-run" data-i18n="arcade.openWebApp">Играть в браузере</a>
+                <a class="btn" href="https://t.me/TCultPlushBot/plushrun" data-tg-app="plushrun" target="_blank" rel="noopener" aria-describedby="game-run" data-i18n="arcade.playInTelegram">Открыть в Telegram</a>
               </div>
             </div>
           </article>
-
-          <article class="card game-card">
-            <div class="game-window run"><span class="status-pill" data-i18n="arcade.liveMiniAppPill">Мини-приложение работает</span></div>
+          <article class="card game-card" aria-labelledby="game-hop">
+            <img class="game-window hop" src="../assets/arcade/skyfall-gardens.jpg" width="390" height="844" alt="Spark готовится прыгнуть на зелёную подушку над водопадом." data-i18n-attr="alt:arcade.hop.alt" loading="lazy" decoding="async">
             <div class="card-body">
-              <span class="tag" data-i18n="arcade.liveGameTag">Игра работает</span>
-              <h3 data-i18n="arcade.run.title">Plush Run: погоня за подарком</h3>
-              <p data-i18n="arcade.run.description">Бегите по трём полосам 25 секунд, собирайте токены GRAM, уклоняйтесь от плюшевых препятствий и гонитесь за ежедневным подарком.</p>
-              <div class="actions">
-                <a class="btn primary" href="https://t.me/TCultPlushBot/plushrun" data-tg-app="plushrun" target="_blank" rel="noopener" data-i18n="arcade.playInTelegram">Играть в Telegram</a>
-                <a class="btn" href="https://plush-run.vercel.app/" target="_blank" rel="noopener" data-i18n="arcade.openWebApp">Открыть веб-приложение</a>
+              <h3 id="game-hop">
+                <span class="game-series" data-i18n="arcade.hop.tag">Plush Hop</span>
+                <span data-i18n="arcade.hop.title">Skyfall Gardens</span>
+              </h3>
+              <p data-i18n="arcade.hop.description">Прыгайте по парящим подушкам. Ловите попутный ветер, чтобы добраться до фонарей.</p>
+              <div class="actions card-actions">
+                <a class="btn primary" href="https://srv1782095.hstgr.cloud/tcult-arcade/hop/" target="_blank" rel="noopener" aria-describedby="game-hop" data-i18n="arcade.openWebApp">Играть в браузере</a>
+                <a class="btn" href="https://t.me/TCultPlushBot/plushhop" data-tg-app="plushhop" target="_blank" rel="noopener" aria-describedby="game-hop" data-i18n="arcade.playInTelegram">Открыть в Telegram</a>
               </div>
             </div>
           </article>
-
-          <article class="card game-card">
-            <div class="game-window hop"><span class="status-pill" data-i18n="arcade.liveMiniAppPill">Мини-приложение работает</span></div>
+          <article class="card game-card" aria-labelledby="game-tap">
+            <img class="game-window tap" src="../assets/arcade/eclipse.jpg" width="390" height="844" alt="Spark смотрит на кольцо голубых кристаллов над озером." data-i18n-attr="alt:arcade.tap.alt" loading="lazy" decoding="async">
             <div class="card-body">
-              <span class="tag" data-i18n="arcade.liveGameTag">Игра работает</span>
-              <h3 data-i18n="arcade.hop.title">Plush Hop: башня подарков</h3>
-              <p data-i18n="arcade.hop.description">Взбирайтесь по плюшевой башне, собирайте токены GRAM и доберитесь до ежедневных ворот подарка.</p>
-              <div class="actions">
-                <a class="btn primary" href="https://t.me/TCultPlushBot/plushhop" data-tg-app="plushhop" target="_blank" rel="noopener" data-i18n="arcade.playInTelegram">Играть в Telegram</a>
-                <a class="btn" href="https://plush-hop.vercel.app/" target="_blank" rel="noopener" data-i18n="arcade.openWebApp">Открыть веб-приложение</a>
+              <h3 id="game-tap">
+                <span class="game-series" data-i18n="arcade.tap.tag">Plush Tap</span>
+                <span data-i18n="arcade.tap.title">Eclipse</span>
+              </h3>
+              <p data-i18n="arcade.tap.description">Коснитесь экрана, когда свет достигнет золотого кольца. Сбейте четыре кристалла одним выстрелом и пройдите три этапа.</p>
+              <div class="actions card-actions">
+                <a class="btn primary" href="https://srv1782095.hstgr.cloud/tcult-arcade/tap/" target="_blank" rel="noopener" aria-describedby="game-tap" data-i18n="arcade.openWebApp">Играть в браузере</a>
+                <a class="btn" href="https://t.me/TCultPlushBot/plushtap" data-tg-app="plushtap" target="_blank" rel="noopener" aria-describedby="game-tap" data-i18n="arcade.playInTelegram">Открыть в Telegram</a>
               </div>
             </div>
           </article>
-
-          <article class="card game-card">
-            <div class="game-window gramming"><span class="status-pill" data-i18n="arcade.liveMiniAppPill">Мини-приложение работает</span></div>
+          <article class="card game-card" aria-labelledby="game-stack">
+            <img class="game-window stack" src="../assets/arcade/bellspire.jpg" width="390" height="844" alt="Spark стоит у шестиэтажной башни в свете фонарей." data-i18n-attr="alt:arcade.gramming.alt" loading="lazy" decoding="async">
             <div class="card-body">
-              <span class="tag" data-i18n="arcade.liveGameTag">Игра работает</span>
-              <h3 data-i18n="arcade.gramming.title">$GRAMMING</h3>
-              <p class="game-tagline" data-i18n="arcade.gramming.tagline">Ритуал накопления GRAM.</p>
-              <p data-i18n="arcade.gramming.description">Один тап роняет каждый слиток GRAM. Каждые 10 падений: заберите или рискните продолжить. Победители недельного Gram Run попадают на доски.</p>
-              <div class="actions">
-                <a class="btn primary" href="https://t.me/TCultPlushBot/gramming" data-tg-app="gramming" target="_blank" rel="noopener" data-i18n="arcade.playInTelegram">Играть в Telegram</a>
-                <a class="btn" href="https://gramming.vercel.app/" target="_blank" rel="noopener" data-i18n="arcade.openWebApp">Открыть веб-приложение</a>
+              <h3 id="game-stack">
+                <span class="game-series" data-i18n="arcade.gramming.tag">$GRAMMING</span>
+                <span data-i18n="arcade.gramming.title">Bellspire</span>
+              </h3>
+              <p data-i18n="arcade.gramming.description">Совмещайте края этажей. Сохраните прогресс или рискните подняться выше ради множителя очков.</p>
+              <div class="actions card-actions">
+                <a class="btn primary" href="https://srv1782095.hstgr.cloud/tcult-arcade/stack/" target="_blank" rel="noopener" aria-describedby="game-stack" data-i18n="arcade.openWebApp">Играть в браузере</a>
+                <a class="btn" href="https://t.me/TCultPlushBot/gramming" data-tg-app="gramming" target="_blank" rel="noopener" aria-describedby="game-stack" data-i18n="arcade.playInTelegram">Открыть в Telegram</a>
               </div>
             </div>
           </article>
@@ -348,7 +370,7 @@
           <div>
             <span class="eyebrow" data-i18n="architecture.eyebrow">Архитектура решения</span>
             <h2 data-i18n="architecture.heading">Карта высокого уровня движка разработки $TCULT.</h2>
-            <p class="lead" data-i18n="architecture.lead">Публичный вид архитектуры отражает продукты, которые существуют сейчас: четыре работающие игры на Vercel, $TCULT Handle Desk на своём фирменном веб-маршруте, $TCULT Terminal, нацеленный на постоянный сервис Hostinger, $TCULT Guard в производстве, публичные поставщики доказательств TON и реестры, которые поддерживают актуальность каждого утверждения.</p>
+            <p class="lead" data-i18n="architecture.lead">Публичный вид архитектуры отражает продукты, которые существуют сейчас: пять игр в аркаде, $TCULT Handle Desk на своём фирменном веб-маршруте, $TCULT Terminal, нацеленный на постоянный сервис Hostinger, $TCULT Guard в производстве, публичные поставщики доказательств TON и реестры, которые поддерживают актуальность каждого утверждения.</p>
           </div>
           <div class="note" data-i18n="architecture.note">Будущее хранение данных и действия, подписанные пользователем, остаются за явными этапами продукта, безопасности и релиза. Они не входят в текущее публичное заявление об утилитарности.</div>
         </div>
@@ -357,7 +379,7 @@
           <div class="architecture-layout">
             <svg class="solution-map" viewBox="0 0 1180 720" role="img" aria-labelledby="map-title map-desc">
               <title id="map-title" data-i18n="architecture.map.title">Архитектура решения $TCULT высокого уровня</title>
-              <desc id="map-desc" data-i18n="architecture.map.desc">Визуальная архитектура, соединяющая Telegram, четыре работающие игры, $TCULT Handle Desk, $TCULT Terminal, $TCULT Guard, поставщиков доказательств TON, Vercel, Hostinger, артефакты и реестры релизов вокруг ядра $TCULT.</desc>
+              <desc id="map-desc" data-i18n="architecture.map.desc">Визуальная архитектура, соединяющая Telegram, пять игр в аркаде, $TCULT Handle Desk, $TCULT Terminal, $TCULT Guard, поставщиков доказательств TON, Vercel, Hostinger, артефакты и реестры релизов вокруг ядра $TCULT.</desc>
               <defs>
                 <linearGradient id="coreGrad" x1="0" x2="1" y1="0" y2="1">
                   <stop offset="0%" stop-color="#ffe6a8"/>
@@ -422,7 +444,7 @@
               <g class="map-node">
                 <rect x="844" y="306" width="235" height="126" rx="8" fill="rgba(99,236,255,0.095)" stroke="rgba(99,236,255,0.45)"/>
                 <text x="962" y="356" text-anchor="middle" class="map-label" data-i18n="architecture.map.currentProductsLabel">Текущие продукты</text>
-                <text x="962" y="384" text-anchor="middle" class="map-small" data-i18n="architecture.map.currentProductsLine1">4 мини-игры работают</text>
+                <text x="962" y="384" text-anchor="middle" class="map-small" data-i18n="architecture.map.currentProductsLine1">5 игр в аркаде</text>
                 <text x="962" y="406" text-anchor="middle" class="map-small" data-i18n="architecture.map.currentProductsLine2">Handle Desk работает в вебе</text>
               </g>
 
@@ -488,7 +510,7 @@
           <div>
             <span class="eyebrow" data-i18n="thesis.eyebrow">Технический тезис</span>
             <h2 data-i18n="thesis.heading">Серьёзная программа для разработчиков в мемной обёртке.</h2>
-            <p class="lead" data-i18n="thesis.lead">Четыре игры, нативные для Telegram, уже работают. $TCULT Handle Desk работает в вебе и показывает доказательства по точному имени, $TCULT Terminal находится в проверенном локальном предпросмотре, а $TCULT Guard находится в производстве. Тезис показывает, как эти продукты проходят этапы доказательств, деплоя, настройки и мобильного QA, не преувеличивая то, что уже публично.</p>
+            <p class="lead" data-i18n="thesis.lead">В аркаде пять игр. $TCULT Handle Desk работает в вебе и показывает доказательства по точному имени, $TCULT Terminal находится в проверенном локальном предпросмотре, а $TCULT Guard находится в производстве. Тезис показывает, как эти продукты проходят этапы доказательств, деплоя, настройки и мобильного QA, не преувеличивая то, что уже публично.</p>
             <div class="actions">
               <a class="btn primary" href="thesis.html" data-i18n="thesis.readThesis">Читать тезис</a>
               <a class="btn" href="thesis.html#white-paper" data-i18n="thesis.openWhitepaperLayer">Открыть уровень белой книги</a>
@@ -517,7 +539,7 @@
           </div>
           <div class="community-roadmap-state" style="--roadmap-accent: var(--green)">
             <span data-i18n="roadmap.state2Label">Можно играть</span>
-            <strong data-i18n="roadmap.state2Value">4 игры в Telegram</strong>
+            <strong data-i18n="roadmap.state2Value">5 игр в аркаде</strong>
           </div>
           <div class="community-roadmap-state" style="--roadmap-accent: var(--gold)">
             <span data-i18n="roadmap.state3Label">В процессе</span>
@@ -1019,7 +1041,7 @@
       }
 
       function openEntrance(forceReplay) {
-        if (!forceReplay && hasSeenEntrance()) {
+        if (!forceReplay && (hasSeenEntrance() || location.hash === "#arcade" || location.hash === "#citadel-relay")) {
           entry.hidden = true;
           entry.setAttribute("aria-hidden", "true");
           return;
@@ -1167,19 +1189,30 @@
       // first-visit redirect; the /ru/ pages themselves always show the toggle so a
       // reviewer who lands there directly can get back to English.
       var RU_PUBLIC = true;
+      function gameAnchor() {
+        var hash = window.location.hash;
+        return hash === "#arcade" || hash === "#citadel-relay" ? hash : "";
+      }
+
       var KEY = "tcult.locale";
       var stored;
       try { stored = window.localStorage.getItem(KEY); } catch (e) { stored = null; }
       var onRuPage = /^\/ru\//.test(window.location.pathname);
       if (RU_PUBLIC && !stored && !onRuPage && (navigator.language || "").toLowerCase().indexOf("ru") === 0) {
         try { window.localStorage.setItem(KEY, "ru"); } catch (e) {}
-        window.location.replace("/ru" + window.location.pathname + window.location.search);
+        window.location.replace("/ru" + window.location.pathname + window.location.search + gameAnchor());
         return;
       }
       if (RU_PUBLIC || onRuPage) {
         document.querySelectorAll("[data-locale-toggle]").forEach(function(el) { el.removeAttribute("hidden"); });
       }
-      document.querySelectorAll(".tcult-locale-toggle-link").forEach(function(link) {
+      var localeLinks = document.querySelectorAll(".tcult-locale-toggle-link");
+      function syncGameAnchor() {
+        localeLinks.forEach(function(link) { link.hash = gameAnchor(); });
+      }
+      syncGameAnchor();
+      window.addEventListener("hashchange", syncGameAnchor);
+      localeLinks.forEach(function(link) {
         link.addEventListener("click", function() {
           try { window.localStorage.setItem(KEY, link.getAttribute("href").indexOf("/ru/") === 0 ? "ru" : "en"); } catch (e) {}
         });
