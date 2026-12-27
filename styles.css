@@ -1401,7 +1401,7 @@ h3 {
 
 .grid.four > .game-card .game-window {
   min-height: 0;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 5 / 4;
 }
 
 .grid.four > .game-card .card-body {
@@ -1423,47 +1423,181 @@ h3 {
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.game-window.tap {
-  background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.72)),
-    url("assets/optimized/artifact-cards/plush-tap-botfather.webp") center / cover no-repeat;
-}
-
-.game-window.run {
-  background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.72)),
-    url("assets/plush-run-botfather-640x360.png") center / cover no-repeat;
-}
-
-.game-window.hop {
-  background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.72)),
-    url("assets/plush-hop-botfather-640x360.png") center / cover no-repeat;
-}
-
-.game-window.gramming {
-  background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.7)),
-    url("assets/gramming-launch-card-640x360.png") center / cover no-repeat;
-}
-
-.game-tagline {
-  margin-bottom: 8px;
-  color: var(--gold-2);
-  font-weight: 900;
-}
-
-.status-pill {
-  display: inline-flex;
+.relay-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(390px, 1fr);
   align-items: center;
-  min-height: 28px;
-  padding: 6px 9px;
-  border-radius: 999px;
-  background: rgba(114, 216, 135, 0.14);
-  border: 1px solid rgba(114, 216, 135, 0.36);
-  color: #d6ffdc;
-  font-size: 12px;
+  margin-bottom: 18px;
+  scroll-margin-top: 96px;
+  border-color: rgba(246, 200, 90, 0.34);
+  background:
+    radial-gradient(ellipse at top right, rgba(34, 184, 255, 0.13), transparent 45%),
+    var(--panel-strong);
+}
+
+.relay-feature img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  aspect-ratio: 16 / 9;
+}
+
+.relay-feature .card-body {
+  padding: clamp(22px, 3vw, 48px);
+}
+
+.relay-feature h3 {
+  margin: 12px 0;
+  font-size: clamp(36px, 4vw, 56px);
+  line-height: 1.05;
+}
+
+.relay-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0 0 16px;
+  padding: 0;
+  color: var(--cyan);
+  font-size: 14px;
+  font-weight: 800;
+  list-style: none;
+}
+
+.relay-feature p {
+  max-width: 52ch;
+  margin-bottom: 0;
+}
+
+#arcade .card-actions .btn {
+  min-height: 46px;
+  text-align: center;
+}
+
+#arcade .card-actions .btn:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.expeditions .game-window {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  object-fit: cover;
+}
+
+/* Keep the action centered without showing cropped controls from the phone captures. */
+.expeditions .run { object-position: 50% 41%; }
+.expeditions .hop { object-position: 50% 74%; }
+.expeditions .tap { object-position: 50% 76%; }
+.expeditions .stack { object-position: 50% 64%; }
+
+.game-series {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--gold-2);
+  font-size: 13px;
   font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.expeditions .actions {
+  display: grid;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+@media (max-width: 900px) {
+  .relay-feature {
+    grid-template-columns: 1fr;
+    scroll-margin-top: 132px;
+  }
+
+  .relay-feature img {
+    height: auto;
+  }
+
+  .relay-feature p {
+    max-width: none;
+  }
+}
+
+@media (min-width: 580px) and (max-width: 820px) {
+  #arcade .expeditions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px), (max-height: 500px) {
+  #arcade {
+    padding-top: 22px;
+  }
+
+  #arcade .section-head,
+  #arcade .card,
+  #arcade .expeditions {
+    max-width: 100%;
+  }
+
+  #arcade .section-head {
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  #arcade h2 {
+    margin: 0;
+    font-size: 28px;
+  }
+
+  #arcade .note {
+    padding: 0 0 0 12px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  #arcade .section-head .lead,
+  #arcade .eyebrow {
+    display: none;
+  }
+
+  .relay-feature .card-body {
+    padding: 18px;
+  }
+
+  .relay-feature .actions {
+    margin-top: 16px;
+  }
+}
+
+@media (max-height: 500px) and (min-width: 700px) {
+  #arcade .section-head {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .relay-feature {
+    grid-template-columns: 1fr 1.1fr;
+  }
+
+  .relay-feature img {
+    height: 100%;
+  }
+
+  .relay-feature h3 {
+    font-size: 28px;
+    margin: 0 0 8px;
+  }
+
+  .relay-feature .tag {
+    display: none;
+  }
+
+  .relay-feature p {
+    font-size: 14px;
+  }
 }
 
 .utility-grid {
